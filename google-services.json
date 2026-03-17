@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "68034964180",
+    "project_id": "nebula-sync-ai",
+    "storage_bucket": "nebula-sync-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:68034964180:android:f5030b9d4fc89a98292941",
+        "android_client_info": {
+          "package_name": "com.a2e.NebulaSync"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQhEn8YPiE_JyuTYszGuo-jvrCxDFRybU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

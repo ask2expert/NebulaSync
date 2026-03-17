@@ -1,0 +1,93 @@
+# OSX
+.DS_Store
+
+# Xcode
+build/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata
+*.xccheckout
+*.moved-to-trash
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+ios/.xcode.env.local
+
+# Android/IntelliJ
+build/
+.idea
+.gradle
+local.properties
+*.iml
+*.hprof
+.cxx/
+*.keystore
+!debug.keystore
+
+# node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Bundle artifacts
+*.jsbundle
+
+# CocoaPods
+/ios/Pods/
+
+# Environment variables — NEVER commit real keys
+.env
+.env.local
+.env.*.local
+src/config/env.ts.local
+
+# Firebase credentials — replace placeholders before committing
+# android/app/google-services.json   ← uncomment when you add real file
+# ios/AIRolePlayCaller/GoogleService-Info.plist ← uncomment when real
+
+# Fastlane
+/fastlane/report.xml
+/fastlane/Preview.html
+/fastlane/screenshots/**/*.png
+/fastlane/test_output
+/fastlane/readme.md
+
+# Ruby / Bundler
+.bundle/
+vendor/bundle/
+Gemfile.lock
+
+# VS Code
+.vscode/
+
+# TypeScript
+*.tsbuildinfo
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*.swo
+tmp/
+temp/
+
+# Jest
+coverage/
+.jest-cache/
+
+# React Native generated
+android/app/build/
+ios/build/
+ios/DerivedData/
+
+# Cloud Functions
+functions/node_modules/
+functions/.env
+functions/.runtimeconfig.json

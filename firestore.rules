@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Helper functions ───────────────────────────────────────────────────
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // ─── Users collection ───────────────────────────────────────────────────
+    match /users/{userId} {
+      // Owner can read their own document
+      allow read: if isOwner(userId);
+
+      // Admin can read/write all user documents
+      allow read, write: if isAdmin();
+
+      // Owner can partially update their own document (limited fields)
+      allow update: if isOwner(userId) &&
+        (request.resource.data.keys().hasOnly(['displayName', 'avatarUrl', 'fcmToken']));
+
+      // Sub-collections
+      match /sessions/{sessionId} {
+        allow read, write: if isOwner(userId);
+        allow read: if isAdmin();
+      }
+
+      match /scheduledCalls/{callId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // ─── Sessions collection ────────────────────────────────────────────────
+    match /sessions/{sessionId} {
+      // Owner can read their own sessions
+      allow read: if isOwner(resource.data.userId);
+
+      // Cloud Functions can write
+      allow write: if request.auth.uid == null &&
+        request.headers['x-goog-iap-jwt-assertion'] != null;
+
+      // Admin can read all sessions
+      allow read: if isAdmin();
+    }
+
+    // ─── Payments collection ────────────────────────────────────────────────
+    match /payments/{paymentId} {
+      // Only the owning user can read their payments
+      allow read: if isOwner(resource.data.userId);
+
+      // Admin can read/write all payments
+      allow read, write: if isAdmin();
+
+      // Cloud Functions write payments
+      allow write: if request.auth.uid == null;
+    }
+
+    // ─── Audit trail collection ─────────────────────────────────────────────
+    match /audit/{logId} {
+      // Only admin can read audit logs
+      allow read: if isAdmin();
+
+      // Cloud Functions write audit logs
+      allow write: if request.auth.uid == null;
+    }
+
+    // ─── Default deny rule ──────────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

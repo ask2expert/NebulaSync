@@ -1,0 +1,40 @@
+require Pod::Executable.execute_command('node', ['-e',
+  'require("path"); require("react-native/scripts/react_native_pods");',
+]).strip
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+target 'AIRolePlayCaller' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :hermes_enabled => true,
+    :fabric_enabled => false,
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  # Firebase
+  pod 'Firebase/Core'
+  pod 'Firebase/Auth'
+  pod 'Firebase/Firestore'
+  pod 'Firebase/Messaging'
+  pod 'Firebase/Storage'
+  pod 'Firebase/Functions'
+
+  # Microphone permission (react-native-permissions)
+  pod 'Permission-Microphone', :path => "#{config[:reactNativePath]}/../node_modules/react-native-permissions/ios"
+
+  target 'AIRolePlayCallerTests' do
+    inherit! :complete
+  end
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false
+    )
+  end
+end

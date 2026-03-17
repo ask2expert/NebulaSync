@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "nebula-sync-ai": {
+      "hosting": {
+        "admin": [
+          "nebula-sync-ai"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

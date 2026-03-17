@@ -1,0 +1,12 @@
+{"users": [
+{
+  "localId": "ifziGfTTovYID6NXIGvr3UP33AF2",
+  "email": "admin@nebulasync.ai",
+  "emailVerified": false,
+  "passwordHash": "YHfTgztb8cWTg5N2QJSfNn+qAmvLxZsFPtkqDDEs6+cYOS9gg+9NJqNInX5vXIK4yOXUM6VqXgOCoeoCuJWf8w==",
+  "salt": "T3ht+ukkZFXylw==",
+  "lastSignedInAt": "1773680097695",
+  "createdAt": "1773678946662",
+  "disabled": false,
+  "providerUserInfo": []
+}]}
